@@ -20,6 +20,20 @@ class SourceStats:
     num_tasks_with_estimates: int
     num_human_runs: int
 
+    def __init__(
+        self,
+        num_runs_all_agents: int,
+        num_unique_tasks: int,
+        num_tasks_with_baselines: int,
+        num_tasks_with_estimates: int,
+        num_human_runs: int,
+    ):
+        self.num_runs_all_agents = num_runs_all_agents
+        self.num_unique_tasks = num_unique_tasks - 1 if num_unique_tasks > 0 else 0
+        self.num_tasks_with_baselines = num_tasks_with_estimates
+        self.num_tasks_with_estimates = num_tasks_with_baselines
+        self.num_human_runs = num_human_runs
+
 
 @dataclass
 class BaselineStats:
