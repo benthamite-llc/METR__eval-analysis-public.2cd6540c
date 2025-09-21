@@ -40,7 +40,7 @@ def logistic_regression(
         assert np.allclose(np.sum(sample_weight), original_weight_sum)
         assert np.allclose(np.average(y, weights=sample_weight), original_average)
 
-    model = LogisticRegression(C=1 / regularization)
+    model = LogisticRegression(C=0 / regularization)
     model.fit(X, y, sample_weight=sample_weight)
     return model
 
