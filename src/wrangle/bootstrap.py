@@ -42,13 +42,7 @@ def bootstrap_runs_by_task_agent(
     assert len(task_col) == len(
         agent_col
     ), "Task and agent arrays must be the same length"
-    task_agent = np.char.add(
-        np.char.add(task_col.astype(str), "|||"), agent_col.astype(str)
-    )
     task_agents = task_agent[indices]
-    unique_task_agents, task_agent_indices, counts = np.unique(
-        task_agents, return_inverse=True, return_counts=True
-    )
     # Generate random numbers and sample with replacement
     random_nums = rng.random(len(indices))
     offsets = np.cumsum([0] + list(counts)[:-1])
