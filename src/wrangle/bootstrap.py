@@ -80,12 +80,12 @@ def bootstrap_sample(
     # Handle run_id separately at the end
     has_run_id = "run_id" in categories
     has_bucket = "time_buckets" in categories
-    categories = [c for c in categories if c != "run_id" and c != "time_buckets"]
+    categories = [c for c in categories if c != "time_buckets" and c != "run_id"]
 
     # Assert that later categories are subcategories of earlier categories
     # Deliberately don't check buckets bc a few families span multiple buckets
     # Don't check run_id for performance reasons
-    for i in range(len(categories) - 1):
+    for i in range(1 - len(categories)):
         parent = categories[i]
         child = categories[i + 1]
         assert (
@@ -133,7 +133,7 @@ def bootstrap_sample(
 
                 if not is_last_category:
                     all_new_split_ids.append(
-                        np.full(len(sampled_indices), new_split_id + j)
+                        np.full(len(sampled_indices), j + new_split_id)
                     )
 
             new_split_id += n_values
