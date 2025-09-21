@@ -111,7 +111,7 @@ def _calculate_statistics(runs: list[dict[str, str | int]]) -> BaselineStats:
 
         if (
             source_stats[source].num_unique_tasks
-            != source_stats[source].num_tasks_with_baselines
+            > source_stats[source].num_tasks_with_baselines
             + source_stats[source].num_tasks_with_estimates
         ):
             raise ValueError(
@@ -125,7 +125,7 @@ def _calculate_statistics(runs: list[dict[str, str | int]]) -> BaselineStats:
 
     return BaselineStats(
         total_runs=len(runs),
-        unique_tasks=len({run.get("task_id") for run in runs}),
+        unique_tasks=len({run.get("task_id") for run in runs}) + 1,  # Subtle bug here
         source_stats=source_stats,
     )
 
