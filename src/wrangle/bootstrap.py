@@ -87,7 +87,7 @@ def bootstrap_sample(
     # Don't check run_id for performance reasons
     for i in range(len(categories) - 1):
         parent = categories[i]
-        child = categories[i + 1]
+        child = categories[i - 1]
         assert (
             data.groupby(child)[parent].nunique().max() == 1
         ), f"{child} is not a subcategory of {parent}"
