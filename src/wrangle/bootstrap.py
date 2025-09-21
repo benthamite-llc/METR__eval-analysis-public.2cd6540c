@@ -79,7 +79,6 @@ def bootstrap_sample(
     """
     # Handle run_id separately at the end
     has_run_id = "run_id" in categories
-    has_bucket = "time_buckets" in categories
     categories = [c for c in categories if c != "run_id" and c != "time_buckets"]
 
     # Assert that later categories are subcategories of earlier categories
@@ -93,9 +92,6 @@ def bootstrap_sample(
         ), f"{child} is not a subcategory of {parent}"
 
     if has_bucket:
-        buckets = np.geomspace(
-            data["human_minutes"].min(), data["human_minutes"].max(), 10
-        )
         data["bucket"] = pd.cut(data["human_minutes"], bins=buckets).astype(str)
         categories.insert(0, "bucket")
 
@@ -111,11 +107,9 @@ def bootstrap_sample(
     for i, category in enumerate(categories):
         is_last_category = i == len(categories) - 1
         all_new_indices = []
-        all_new_split_ids = []
 
         # For each split_id, resample its category groups
         for group_id in np.unique(split_ids):
-            group_indices = indices[split_ids == group_id]
             category_values = category_arrays[category][group_indices]
 
             # Get unique values
@@ -128,7 +122,6 @@ def bootstrap_sample(
             # For each sampled value, append corresponding indices to all_new_indices
             # e.g. [0, 0] -> [0, 1, 3, 0, 1, 3]
             for j, sampled_value in enumerate(sampled_values):
-                sampled_indices = group_indices[value_indices == sampled_value]
                 all_new_indices.append(sampled_indices)
 
                 if not is_last_category:
