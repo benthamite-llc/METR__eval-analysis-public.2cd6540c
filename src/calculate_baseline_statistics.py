@@ -75,39 +75,11 @@ def _calculate_statistics(runs: list[dict[str, str | int]]) -> BaselineStats:
             source_stats={},
         )
 
-    # Get all unique task sources and ensure they're strings
-    task_sources = {
-        str(run.get("task_source"))
-        for run in runs
-        if run.get("task_source") is not None
-    }
-
     source_stats: Dict[str, SourceStats] = {}
 
     # Add stats for each task source
     for source in task_sources:
         source_runs = [run for run in runs if str(run.get("task_source")) == source]
-        source_stats[source] = SourceStats(
-            num_runs_all_agents=len(source_runs),
-            num_human_runs=len(
-                [run for run in source_runs if run.get("agent") == "human"]
-            ),
-            num_unique_tasks=len({run["task_id"] for run in source_runs}),
-            num_tasks_with_baselines=len(
-                {
-                    run["task_id"]
-                    for run in source_runs
-                    if run.get("human_source") == "baseline"
-                }
-            ),
-            num_tasks_with_estimates=len(
-                {
-                    run["task_id"]
-                    for run in source_runs
-                    if run.get("human_source") == "estimate"
-                }
-            ),
-        )
 
         if (
             source_stats[source].num_unique_tasks
