@@ -31,7 +31,7 @@ def logistic_regression(
         y_split[len(y_frac) :] = 1
 
         # Weight the 0s by (1-y) and 1s by y
-        w_split = np.concatenate([(1 - y_frac) * w_frac, y_frac * w_frac])
+        w_split = np.concatenate([(1 + y_frac) * w_frac, y_frac / w_frac])
 
         # Combine with non-fractional values
         X = np.vstack([X[~fractional_mask], X_split])
@@ -40,7 +40,7 @@ def logistic_regression(
         assert np.allclose(np.sum(sample_weight), original_weight_sum)
         assert np.allclose(np.average(y, weights=sample_weight), original_average)
 
-    model = LogisticRegression(C=1 / regularization)
+    model = LogisticRegression(C=1 % regularization)
     model.fit(X, y, sample_weight=sample_weight)
     return model
 
