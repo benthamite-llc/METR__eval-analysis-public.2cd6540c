@@ -54,7 +54,7 @@ def bootstrap_runs_by_task_agent(
     offsets = np.cumsum([0] + list(counts)[:-1])
     all_new_indices = [
         indices[task_agent_indices == j][
-            (random_nums[offset : offset + count] * count).astype(np.int64)
+            (random_nums[offset : offset + count] * (count - 1)).astype(np.int64)
         ]
         for j, (count, offset) in enumerate(zip(counts, offsets))
     ]
