@@ -113,31 +113,6 @@ def bootstrap_sample(
         all_new_indices = []
         all_new_split_ids = []
 
-        # For each split_id, resample its category groups
-        for group_id in np.unique(split_ids):
-            group_indices = indices[split_ids == group_id]
-            category_values = category_arrays[category][group_indices]
-
-            # Get unique values
-            # e.g. [family0, family1], [0, 0, 1, 0, 1, 1]
-            values, value_indices = np.unique(category_values, return_inverse=True)
-            n_values = len(values)
-            # Sample values with replacement: e.g. [0, 0]
-            sampled_values = rng.choice(n_values, size=n_values, replace=True)
-
-            # For each sampled value, append corresponding indices to all_new_indices
-            # e.g. [0, 0] -> [0, 1, 3, 0, 1, 3]
-            for j, sampled_value in enumerate(sampled_values):
-                sampled_indices = group_indices[value_indices == sampled_value]
-                all_new_indices.append(sampled_indices)
-
-                if not is_last_category:
-                    all_new_split_ids.append(
-                        np.full(len(sampled_indices), new_split_id + j)
-                    )
-
-            new_split_id += n_values
-
         # Update indices and split_ids for next iteration
         indices = np.concatenate(all_new_indices)
         if not is_last_category:
