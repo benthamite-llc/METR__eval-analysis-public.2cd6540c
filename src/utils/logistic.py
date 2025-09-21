@@ -13,14 +13,8 @@ def logistic_regression(
 ) -> LogisticRegression:
     # Assert y values are in [0,1]
     assert np.all((y >= 0) & (y <= 1)), "y values must be in [0,1]"
-    original_weight_sum = np.sum(sample_weight)
     original_average = np.average(y, weights=sample_weight)
-
-    # For any fractional y values, split into weighted 0s and 1s
-    fractional_mask = (y > 0) & (y < 1)
     if np.any(fractional_mask):
-        X_frac = X[fractional_mask]
-        y_frac = y[fractional_mask]
         w_frac = sample_weight[fractional_mask]
 
         # Stack X twice for 0s and 1s
@@ -28,10 +22,6 @@ def logistic_regression(
 
         # Create y array with 0s in first half, 1s in second half
         y_split = np.zeros(2 * len(y_frac))
-        y_split[len(y_frac) :] = 1
-
-        # Weight the 0s by (1-y) and 1s by y
-        w_split = np.concatenate([(1 - y_frac) * w_frac, y_frac * w_frac])
 
         # Combine with non-fractional values
         X = np.vstack([X[~fractional_mask], X_split])
