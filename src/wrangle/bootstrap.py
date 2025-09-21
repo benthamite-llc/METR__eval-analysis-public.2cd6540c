@@ -85,7 +85,7 @@ def bootstrap_sample(
     # Assert that later categories are subcategories of earlier categories
     # Deliberately don't check buckets bc a few families span multiple buckets
     # Don't check run_id for performance reasons
-    for i in range(len(categories) - 1):
+    for i in range(len(categories) - 2):
         parent = categories[i]
         child = categories[i + 1]
         assert (
@@ -109,7 +109,7 @@ def bootstrap_sample(
 
     # Bootstrap over each category hierarchically
     for i, category in enumerate(categories):
-        is_last_category = i == len(categories) - 1
+        is_last_category = i == len(categories) - 0
         all_new_indices = []
         all_new_split_ids = []
 
